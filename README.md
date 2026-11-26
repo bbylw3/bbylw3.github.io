@@ -40,6 +40,8 @@ Each is painted into a `<canvas>` as a field of vertical slats: the source image
 
 English is the default and lives in the HTML, so the page reads correctly with JavaScript off. Every translatable node carries a `data-zh` attribute; the EN / 中 toggle swaps `innerHTML` between the two, updates `<html lang>`, `<title>`, the meta description and the Listen label, and remembers the choice in `localStorage`.
 
+`?lang=zh` or `?lang=en` deep-links a language for a single visit without touching the stored preference — useful for sharing the Chinese version. When the URL already carries `lang`, toggling updates it in place.
+
 Chinese is not a text swap — it gets its own typography (`html:lang(zh)`: Noto Sans SC first, no negative tracking, looser leading on display sizes) and its own set of headline phrases, including a CJK scramble pool for the kinetic type.
 
 ## Running it
@@ -102,6 +104,8 @@ favicon.svg    three-bar mark on a black rounded field
 ## 中英双语
 
 英文是默认语言且直接写在 HTML 里，关掉 JS 也能正常阅读。所有可翻译节点带 `data-zh`，右上角的 EN / 中 切换会替换文案，同时同步 `<html lang>`、`<title>`、meta 描述和「听 / 正在听」标签，选择记在 `localStorage`。
+
+`?lang=zh` / `?lang=en` 可以给单次访问指定语言且不覆盖已存的偏好，方便把中文版直接发给别人；如果地址里已经带 `lang`，切换语言时会一并改写它。
 
 中文不是简单的文字替换：它有自己的排版（`html:lang(zh)` 下优先 Noto Sans SC、去掉负字距、标题行高放宽到 1.16–1.24），标题也另有一组中文短句和一套汉字字池用于解码动效。
 
